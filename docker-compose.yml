@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  api:
+    build: ./api
+    container_name: time-api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./api:/app
+    command: ["node", "index.mjs"]
+
+  frontend:
+    build: ./frontend
+    container_name: time-frontend
+    ports:
+      - "8085:80"
